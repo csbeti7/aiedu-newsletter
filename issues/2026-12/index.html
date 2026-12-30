@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-EDU 소식 2026년 12월호</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16302D;--deep:#0E5A55;--paper:#FFFFFF;--desk:#E8F0EE;
+  --sea:#11706B;--sea-soft:#E3F1EF;--sea-line:#B9DDD8;
+  --mist:#F4F6F7;--gray:#5A6472;--gray-strong:#3F4957;--line:#D9DEE3;
+  --warm:#FFF4DC;--warm-ink:#7A5000;--warm-line:#E9C987;
+  --font:"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  color-scheme:light only;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;background:var(--desk)}
+body{background:var(--desk);color:var(--ink);font-family:var(--font);font-weight:400;line-height:1.75;word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;font-synthesis:none}
+a{color:var(--sea);text-underline-offset:3px}
+a:focus-visible{outline:2px solid var(--sea);outline-offset:3px}
+h1,h2,h3{font-weight:700}
+strong,b{font-weight:700}
+.nw{white-space:nowrap}
+.skip-link{position:fixed;left:12px;top:-80px;z-index:9;background:var(--deep);color:#fff;padding:10px 14px;border-radius:4px;text-decoration:none}
+.skip-link:focus{top:12px}
+.wrap{max-width:760px;margin:0 auto;background:var(--paper);box-shadow:0 14px 60px rgba(14,90,85,.10);overflow:hidden}
+
+.notice{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;background:var(--sea);color:#fff;padding:13px 48px;font-size:.98rem}
+.notice b{font-size:1.02rem}
+.notice a{color:#fff;font-weight:700;white-space:nowrap}
+
+.masthead{padding:28px 48px 36px;border-bottom:1px solid var(--line)}
+.mast-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;border-bottom:2px solid var(--sea);margin-bottom:26px}
+.mast-meta{font-size:.78rem;font-weight:700;letter-spacing:.06em;color:var(--gray)}
+.mast-logo{font-size:.9rem;font-weight:700;text-align:center}
+.kicker{display:block;font-size:.84rem;font-weight:700;letter-spacing:.02em;color:var(--sea);margin-bottom:10px}
+.mast-title{font-size:clamp(1.32rem,5vw,2.15rem);line-height:1.32;letter-spacing:-.03em;margin-bottom:16px}
+.mast-sub{font-size:1.04rem;color:var(--gray-strong)}
+
+.index{background:var(--deep);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding:18px 20px}
+.index a{display:block;text-align:center;padding:0 6px;text-decoration:none;border-right:1px solid rgba(255,255,255,.16)}
+.index a:last-child{border-right:none}
+.index .n{display:block;font-size:1.3rem;font-weight:700;color:rgba(255,255,255,.5);line-height:1.2;margin-bottom:4px}
+.index .t{display:block;font-size:.84rem;font-weight:500;color:rgba(255,255,255,.92);line-height:1.4}
+.index a:hover .n{color:#7FD0C8}
+
+.sections{padding:0 48px}
+.sec{padding:46px 0;border-bottom:1px solid var(--line)}
+.sec:last-child{border-bottom:none}
+.sec-head{display:flex;align-items:flex-start;gap:16px;margin-bottom:24px}
+.sec-num{font-size:3rem;font-weight:700;color:rgba(17,112,107,.22);line-height:1;flex-shrink:0;min-width:64px}
+.sec-title{flex:1;min-width:0;border-left:3px solid var(--sea);padding-left:14px}
+.sec-title h2{font-size:1.45rem;line-height:1.4;margin-bottom:4px}
+.sec-title p{font-size:.95rem;color:var(--gray)}
+.body{display:grid;gap:22px}
+.lead{font-size:1.06rem;color:var(--ink);line-height:1.85}
+.lead strong{color:var(--sea)}
+.panel{background:var(--mist);border-radius:6px;padding:16px 20px;font-size:.97rem;color:var(--gray-strong)}
+.panel strong{color:var(--ink)}
+.panel.small{font-size:.88rem}
+.sub-h{display:block;font-size:.9rem;font-weight:700;color:var(--sea);margin-bottom:-8px}
+.tag{display:inline-block;background:var(--sea-soft);color:var(--sea);border:1px solid var(--sea-line);border-radius:3px;padding:0 7px;font-size:.76rem;font-weight:700;line-height:1.7;white-space:nowrap}
+.tag.dark{background:var(--deep);color:#fff;border-color:var(--deep)}
+.tag.done{background:var(--mist);color:var(--gray);border-color:var(--line)}
+.coming{display:inline-block;background:var(--warm);color:var(--warm-ink);border:1px solid var(--warm-line);border-radius:3px;padding:0 8px;font-size:.76rem;font-weight:700;line-height:1.7}
+
+.tip{border:1px solid var(--warm-line);background:#FFFBF1;border-radius:6px;padding:18px 20px}
+.tip .tip-h{display:block;font-size:.9rem;font-weight:700;color:var(--warm-ink);margin-bottom:8px}
+.tip ul{padding-left:1.15em;display:grid;gap:6px;font-size:.96rem;color:var(--gray-strong)}
+.tip li strong{color:var(--ink)}
+
+.callout{background:var(--sea-soft);border:1px solid var(--sea-line);border-radius:6px;padding:22px 24px}
+.callout h3{font-size:1.22rem;color:var(--sea);margin-bottom:8px;line-height:1.5}
+.callout p{font-size:1rem;color:var(--gray-strong)}
+.callout p+p{margin-top:8px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{display:inline-block;background:var(--paper);border:1px solid var(--sea-line);color:var(--sea);border-radius:3px;padding:4px 10px;font-size:.88rem;font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;margin-top:16px;padding:0 18px;background:var(--deep);color:#fff;font-size:.95rem;font-weight:700;text-decoration:none;border-radius:4px}
+.btn:hover{background:var(--sea)}
+
+/* 해커톤 과제 목록 */
+.task-list{list-style:none;border-top:2px solid var(--sea)}
+.task-list li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.task-list .code{font-size:.86rem;font-weight:700;color:var(--sea);padding-top:2px}
+.task-list b{display:block;font-size:1rem;line-height:1.5}
+.task-list p{font-size:.92rem;color:var(--gray-strong)}
+.task-list p.who{font-size:.84rem;color:var(--gray)}
+
+/* 수상작 */
+.awards{display:grid;gap:14px}
+.award{border:1px solid var(--line);border-radius:6px;padding:18px 20px}
+.award.top{border-top:4px solid var(--sea)}
+.award.jnu{background:#F7FBFA;border-color:var(--sea-line)}
+.award-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-bottom:2px}
+.award-top b{font-size:1.06rem}
+.award .who{font-size:.84rem;color:var(--gray);margin-bottom:8px}
+.award p{font-size:.95rem;color:var(--gray-strong);line-height:1.8}
+
+.steps{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;counter-reset:st}
+.steps li{counter-increment:st;border-top:2px solid var(--sea);padding-top:10px;font-size:.86rem;color:var(--gray-strong);line-height:1.65;min-width:0}
+.steps li::before{content:counter(st,decimal-leading-zero);display:block;font-weight:700;color:var(--sea);font-size:.85rem}
+.steps li b{display:block;color:var(--ink);font-size:.92rem;margin-bottom:2px}
+
+.teams{display:grid;gap:14px}
+.team{border:1px solid var(--sea-line);border-top:4px solid var(--sea);border-radius:6px;padding:18px 20px;min-width:0}
+.team-name{font-size:.92rem;font-weight:700;color:var(--sea)}
+.team h3{font-size:1.08rem;line-height:1.55;margin:4px 0 6px}
+.team .meta{font-size:.82rem;color:var(--gray);margin-bottom:8px}
+.team p{font-size:.95rem;color:var(--gray-strong);line-height:1.8}
+
+.types{list-style:none;display:grid;border-top:1px solid var(--line)}
+.types li{padding:10px 0;border-bottom:1px dotted var(--line);font-size:.95rem;color:var(--gray-strong)}
+.types li b{color:var(--ink)}
+
+.places{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.place{border:1px solid var(--line);border-radius:6px;padding:18px 20px}
+.place h3{font-size:1.1rem;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}
+.place p{font-size:.96rem;color:var(--gray-strong)}
+.place p strong{color:var(--ink)}
+
+.tl{list-style:none;position:relative;padding-left:22px}
+.tl::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.tl>li{position:relative;padding:0 0 24px}
+.tl>li:last-child{padding-bottom:0}
+.tl>li::before{content:"";position:absolute;left:-22px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2px solid var(--sea)}
+.tl>li.past::before{background:var(--line);border-color:var(--line)}
+.tl>li.hot::before{background:var(--sea)}
+.tl .d{font-size:.92rem;font-weight:700;color:var(--sea);font-variant-numeric:tabular-nums}
+.tl>li.past .d{color:var(--gray)}
+.tl h3{font-size:1.06rem;line-height:1.5;margin:2px 0 4px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.tl p{font-size:.95rem;color:var(--gray-strong)}
+.tl p+p{margin-top:6px}
+.tl p.why{font-size:.93rem;color:var(--ink);background:#FFFBF1;border-left:3px solid var(--warm-line);padding:8px 12px;border-radius:0 4px 4px 0}
+.tl>li.past h3,.tl>li.past p{color:var(--gray)}
+
+.access{border-top:1px solid var(--line)}
+.access-top{padding:36px 48px 26px;border-bottom:1px solid var(--line)}
+.access-top h2{font-size:1.36rem;margin-bottom:8px}
+.access-top p{font-size:.98rem;color:var(--gray-strong)}
+.channels{display:grid;grid-template-columns:1fr 1fr}
+.channel{padding:26px 48px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.channel:last-child{border-right:none}
+.channel h3{font-size:1.08rem}
+.channel p{font-size:.94rem;color:var(--gray);flex:1}
+.channel p strong{color:var(--ink)}
+.cta{margin-top:8px;min-height:48px;display:flex;align-items:center;justify-content:center;background:var(--deep);color:#fff;font-size:.95rem;font-weight:700;text-decoration:none;border-radius:4px;padding:0 16px;text-align:center}
+.cta:hover{background:var(--sea)}
+.cta.line{background:var(--paper);color:var(--deep);border:1.5px solid var(--deep)}
+.cta.line:hover{background:var(--sea-soft)}
+footer{padding:22px 48px;font-size:.8rem;color:var(--gray);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;border-top:1px solid var(--line)}
+
+@media (max-width:680px){
+  .notice,.masthead,.access-top,.channel,footer{padding-left:20px;padding-right:20px}
+  .sections{padding:0 20px}
+  .mast-logo{display:none}
+  .index{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px;padding:16px 8px}
+  .index a:nth-child(3){border-right:none}
+  .sec-head{gap:10px}
+  .sec-num{font-size:2.1rem;min-width:40px}
+  .places,.channels{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .channel{border-right:none;border-bottom:1px solid var(--line)}
+  .task-list li{grid-template-columns:52px minmax(0,1fr)}
+  .award,.team{padding:16px}
+}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* photos */
+.photo{margin:22px 0 6px}
+.photo img,.photo-row img{width:100%;height:auto;display:block;border-radius:6px;background:var(--mist)}
+.photo figcaption,.photo-row figcaption{font-size:13px;color:#5A6472;margin-top:7px;line-height:1.5}
+.photo-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 6px}
+.photo-row figure{margin:0}
+.photo-row.posters{gap:16px;margin:4px 0 22px}
+.photo-row.posters img{border:1px solid var(--sea-line)}
+.tl .tl-photo{margin:10px 0 0;max-width:420px}
+.tl .tl-photo img{width:100%;display:block;border-radius:6px}
+@media (max-width:680px){.photo-row{grid-template-columns:1fr}.photo-row.posters{grid-template-columns:1fr 1fr;gap:10px}}
+
+/* 12월호 추가 */
+.types.in-callout{margin-top:14px;border-top-color:var(--sea-line)}
+.types.in-callout li{border-bottom-color:var(--sea-line)}
+.types.in-callout b{margin-right:4px}
+.video{display:block;position:relative;border-radius:6px;overflow:hidden;margin-bottom:14px}
+.video img{width:100%;height:auto;display:block}
+.sched{width:100%;border-collapse:collapse;border-top:2px solid var(--sea);font-size:.95rem}
+.sched th,.sched td{text-align:left;vertical-align:top;padding:12px 10px;border-bottom:1px solid var(--line)}
+.sched thead th{font-size:.84rem;color:var(--gray);padding:8px 10px}
+.sched tbody th{font-weight:700}
+.sched td{color:var(--gray-strong)}
+.sched .num{white-space:nowrap;font-weight:700;color:var(--sea)}
+@media (max-width:680px){
+    .sched thead{display:none}
+  .sched tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+  .sched th,.sched td{display:block;border:none;padding:2px 0}
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">본문 바로가기</a>
+<div class="wrap">
+
+<header class="masthead">
+  <div class="mast-top">
+    <span class="mast-meta">AI-EDU 소식 제2호</span>
+    <span class="mast-logo">제주대학교 교원양성지원사업단</span>
+    <span class="mast-meta">2026. 12.</span>
+  </div>
+  <span class="kicker">제주대학교 사범대학 교원양성지원사업단</span>
+  <h1 class="mast-title">교실로 들어온 AI, 12월의 수업 이야기</h1>
+  <p class="mast-sub">교수님을 위한 겨울방학 프로그램을 안내합니다. 12월 한 달 동안 학생들이 워크숍과 캠프에서 배우고 만든 수업도 함께 소개합니다.</p>
+</header>
+
+<main id="main">
+<nav class="index" aria-label="이번 호 차례">
+  <a href="#s1"><span class="n">01</span><span class="t">교수님 프로그램</span></a>
+  <a href="#s2"><span class="n">02</span><span class="t">학생 워크숍</span></a>
+  <a href="#s3"><span class="n">03</span><span class="t">학생 캠프</span></a>
+  <a href="#s4"><span class="n">04</span><span class="t">수업 영상</span></a>
+  <a href="#s5"><span class="n">05</span><span class="t">오픈랩</span></a>
+  <a href="#s6"><span class="n">06</span><span class="t">소식과 일정</span></a>
+</nav>
+
+<div class="sections">
+
+<section class="sec" id="s1">
+  <div class="sec-head">
+    <span class="sec-num" aria-hidden="true">01</span>
+    <div class="sec-title">
+      <h2>교수님을 위한 겨울방학 프로그램</h2>
+      <p>1월 특강 신청을 받고, 다음 워크숍의 주제와 연사를 추천받습니다</p>
+    </div>
+  </div>
+  <div class="body">
+    <div class="callout">
+      <span class="tag dark">1월 교원 특강</span>
+      <h3 style="margin-top:6px">Agentic AI를 활용한 교육 적용</h3>
+      <p>ChatGPT 기초부터 최신 기능까지 직접 다뤄 보는 4시간 실습 특강입니다.<br>강사는 강성현 대표(컴퓨팅교사협회)입니다.</p>
+      <ul class="types in-callout">
+        <li><b>기초</b> ChatGPT 기본 사용법, 원하는 결과를 얻도록 업무를 지시하는 방법</li>
+        <li><b>활용</b> 수업 자료용 이미지 생성, 코드를 몰라도 대화로 웹페이지를 만드는 바이브 코딩</li>
+        <li><b>최신 기능</b> 맡은 일을 이어서 진행하는 AI 비서 dot, 메일로 업무를 맡기고 답장받기</li>
+        <li><b>적용</b> 교육 활용 사례를 살펴보고 담당 교과목 적용 방안 찾기</li>
+      </ul>
+      <div class="facts">
+        <span class="chip">2027. 1. 8.(금) 13:00~17:00</span>
+        <span class="chip">사범대학 교수·강사 누구나</span>
+        <span class="chip">1. 6.(수)까지 선착순 20명</span>
+      </div>
+      <a class="btn" id="apply-link" href="https://aiedu.iline.or.kr/apply/agentic-ai" target="_blank" rel="noopener">신청하기 →</a>
+      <p style="margin-top:12px;font-size:.9rem">※ 신청하려면 오픈라이브러리 회원가입이 필요합니다.<br>학교 웹메일로는 가입할 수 없으니 다른 메일 주소를 사용해 주세요.</p>
+    </div>
+    <div class="tip">
+      <span class="tip-h">교수님 대상 AI 교수설계 워크숍, 의견을 들려주세요</span>
+      <ul>
+        <li>겨울방학에 <strong>AI를 활용한 수업 설계와 평가</strong>를 주제로 워크숍을 준비하고 있습니다.</li>
+        <li><strong>듣고 싶은 주제</strong>나 <strong>초대하고 싶은 연사</strong>를 추천해 주시면 기획에 참고하겠습니다.</li>
+      </ul>
+      <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSezyh0KmVlfyBBLf3PqXDMDNshqTAFWc6w6VijleMpIkbAcyw/viewform" target="_blank" rel="noopener">주제·연사 추천하기 →</a>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="s2">
+  <div class="sec-head">
+    <span class="sec-num" aria-hidden="true">02</span>
+    <div class="sec-title">
+      <h2>학생들의 AI 교수설계 워크숍</h2>
+      <p>예비교원들이 전공 수업에 AI를 어떻게 쓸지 배우고 고민했습니다</p>
+    </div>
+  </div>
+  <div class="body">
+    <p class="lead">세 학과에서는 학과가 주제와 강사를 직접 정해 <strong>학생 워크숍</strong>을 열었습니다. 24일에는 7개 학과 학생이 한자리에 모여 AI 교수설계 특강을 듣고 <strong>신임교사와 만났습니다</strong>.</p>
+
+    <figure class="photo"><img src="img/12_ws_main.jpg" alt="AI 교수설계 특강을 듣는 예비교원들" loading="lazy"><figcaption>12월 24일 AI 교수설계 특강 (아라컨벤션홀 대회의실)</figcaption></figure>
+
+    <div class="team">
+      <span class="team-name">12. 24.(목) · 7개 학과</span>
+      <h3>AI 교수설계 역량 강화 프로그램</h3>
+      <div class="meta">1부 AI 교수설계 특강 · 2부 신임교사 멘토링 · 만족도 4.96점</div>
+      <p>1부에서는 AI를 활용한 교수설계 방법을 배우고, 2부에서는 신임교사에게 교과 수업과 학교생활 이야기를 들었습니다. 만족도 조사에서는 가장 도움이 된 활동으로 <strong>멘토링</strong>을 꼽은 응답이 많았습니다.</p>
+    </div>
+
+    <span class="sub-h">학과별 워크숍</span>
+    <div class="photo-row">
+      <figure><img src="img/12_ws_geo.jpg" alt="지리교육과 워크숍에서 노트북으로 실습하는 학생들" loading="lazy"><figcaption>지리교육과 (12. 7.)</figcaption></figure>
+      <figure><img src="img/12_ws_phy.jpg" alt="물리교육전공 워크숍 강의 모습" loading="lazy"><figcaption>물리교육전공 (12. 22.)</figcaption></figure>
+    </div>
+    <div class="teams">
+      <article class="team">
+        <span class="team-name">지리교육과 · 12. 7.(월)</span>
+        <h3>바이브코딩을 활용한 지리 교수학습 모듈 개발</h3>
+        <div class="meta">만족도 4.85점</div>
+        <p>AI에 프롬프트를 입력해 지도를 시각화하는 방법을 배우고, 지리 수업에 쓸 모듈을 만들어 봤습니다. “지리 교과를 기반으로 설계한 AI 툴들이 신선했다”는 소감이 있었습니다.</p>
+      </article>
+      <article class="team">
+        <span class="team-name">물리교육전공 · 12. 22.(화)</span>
+        <h3>생성형 AI를 활용한 과학 수업 설계</h3>
+        <div class="meta">만족도 4.96점</div>
+        <p>교과 사례와 AI 활용 효과를 살펴보고, 예비교사에게 필요한 AI 역량을 스스로 점검했습니다. 한 참여자는 “AI와 관련해 예비교사로서 직접 생각해 볼 기회가 많았다”고 했습니다.</p>
+      </article>
+      <article class="team">
+        <span class="team-name">국어교육과 · 12. 23.(수)</span>
+        <h3>언어학과 언어교육에서의 AI 활용</h3>
+        <div class="meta">만족도 4.63점</div>
+        <p>언어와 인공지능의 관계를 짚고, 교육 현장에서 AI가 주는 도움과 위험을 함께 살폈습니다. “새로운 관점에서 AI를 바라볼 수 있게 되었다”는 소감이 있었습니다.</p>
+      </article>
+    </div>
+    <p class="panel small">만족도는 참여자 응답 평균입니다(5점 만점). 윤리교육과 워크숍은 2027년 1월에 열릴 예정입니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="s3">
+  <div class="sec-head">
+    <span class="sec-num" aria-hidden="true">03</span>
+    <div class="sec-title">
+      <h2>학생들의 데이터 디깅 캠프</h2>
+      <p>예비교원들이 제주 데이터를 분석해 전공 수업을 만들었습니다</p>
+    </div>
+  </div>
+  <div class="body">
+    <p class="lead">12월 28일부터 이틀간 컴퓨터교육·윤리교육·사회교육 전공 학생 12명이 『2026 데이터 디깅 캠프』에 참여했습니다. 다섯 팀이 버스, 관광, 교통사고 같은 <strong>제주 지역 데이터</strong>를 직접 찾아 분석하고, <span class="nw">중·고등학교</span>에서 쓸 <strong>4~5차시 수업</strong>을 만들었습니다.</p>
+
+    <figure class="photo"><img src="img/12_camp_main.jpg" alt="데이터 디깅 캠프에서 산업체 대표의 이야기를 듣는 예비교원들" loading="lazy"><figcaption>12월 28일 산업체 대표와 함께한 미래 토크콘서트</figcaption></figure>
+    <div class="photo-row">
+      <figure><img src="img/12_camp_team.jpg" alt="노트북으로 수업을 설계하는 참가 팀" loading="lazy"><figcaption>팀별 프로젝트 활동</figcaption></figure>
+      <figure><img src="img/12_camp_night.jpg" alt="저녁에 열린 데이터 분석 특강을 듣는 참가자들" loading="lazy"><figcaption>저녁에 이어진 현직 교사 특강</figcaption></figure>
+    </div>
+
+    <span class="sub-h">학생들이 만든 수업</span>
+    <ul class="task-list">
+      <li>
+        <span class="code">윤리</span>
+        <div>
+          <b><a href="https://aiedu.iline.or.kr/gallery/YWJaDpUOHL8YzPSqfvD9" target="_blank" rel="noopener">데이터로 묻고 윤리로 답하는 제주 버스 노선</a> <span class="tag dark">최우수</span></b>
+          <p class="who">정반합 · 고2 윤리문제 탐구</p>
+          <p>승차 기록에 나타나지 않는 사람은 누구인지 살피고, 공정한 기준을 세워 버스 정책을 제안합니다.</p>
+        </div>
+      </li>
+      <li>
+        <span class="code">사회</span>
+        <div>
+          <b><a href="https://aiedu.iline.or.kr/gallery/vPckMEggNKBDRD5Qm0wY" target="_blank" rel="noopener">데이터로 읽는 제주 경제, 근거로 판단하는 투자</a> <span class="tag dark">우수</span></b>
+          <p class="who">사교리즘 · 고2 금융과 경제생활</p>
+          <p>관광·감귤·전기차·인구 데이터를 근거로 모의투자를 하고, 수익률보다 판단의 근거를 돌아봅니다.</p>
+        </div>
+      </li>
+      <li>
+        <span class="code">정보</span>
+        <div>
+          <b><a href="https://aiedu.iline.or.kr/gallery/Ft24yCDXfhdvRtGlwkDt" target="_blank" rel="noopener">데이터로 읽는 제주, 우리가 몰랐던 제주</a> <span class="tag dark">장려</span></b>
+          <p class="who">나종은교사가되고시퍼 · 고2 정보</p>
+          <p>학생이 고른 제주 공공데이터로 가설을 세우고, 다른 모둠의 가설을 교차 검증합니다.</p>
+        </div>
+      </li>
+      <li>
+        <span class="code">정보</span>
+        <div>
+          <b><a href="https://aiedu.iline.or.kr/gallery/UocyO51SpBtpDZdolPoz" target="_blank" rel="noopener">우리 동네 안전 귀갓길</a></b>
+          <p class="who">라따뚱이 · 고3 정보</p>
+          <p>가로등과 횡단시설 데이터로 동네를 비교하고, 자신이 정한 기준에 맞는 귀갓길을 알고리즘으로 찾습니다.</p>
+        </div>
+      </li>
+      <li>
+        <span class="code">정보</span>
+        <div>
+          <b><a href="https://aiedu.iline.or.kr/gallery/QRKDtdJgIa0nHXjNFg7d" target="_blank" rel="noopener">같은 제주, 달라진 순위</a></b>
+          <p class="who">딩디깅딩디깅 · 중2 정보</p>
+          <p>사고 건수와 인구 대비 사고 건수에서 제주의 순위가 왜 달라지는지 데이터로 확인합니다.</p>
+        </div>
+      </li>
+    </ul>
+    <p class="panel">참여자 만족도는 <strong>4.74점</strong>(5점 만점, 참여자 12명 중 10명 응답)이었습니다. 제목을 누르면 오픈라이브러리에서 팀별 수업개발서를 볼 수 있습니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="s4">
+  <div class="sec-head">
+    <span class="sec-num" aria-hidden="true">04</span>
+    <div class="sec-title">
+      <h2>연구반 수업 영상 공개</h2>
+      <p>제1호에서 소개한 수업안, 실제 수업에서는 어떤 모습일까?</p>
+    </div>
+  </div>
+  <div class="body">
+    <p class="lead"><span class="nw">『AI-EDU 연구반』</span>은 두 개 이상 전공이 한 팀을 이뤄 AI 융합 수업을 설계하는 프로그램입니다. 10월 심사에서 뽑힌 우수팀 가운데 <strong>두 팀의 수업 시연 영상</strong>을 오픈라이브러리에 공개했습니다.</p>
+    <div class="teams">
+      <article class="team">
+        <a class="video" href="https://aiedu.iline.or.kr/gallery/kCgwJWtDFYOHi2Nmmd6h" target="_blank" rel="noopener"><img src="img/12_video_yuncom.jpg" alt="윤컴과 친구들 수업 시연 영상: 자율주행차의 판단과 책임" loading="lazy"></a>
+        <span class="team-name">윤컴과 친구들</span>
+        <h3>자율주행차의 판단과 책임</h3>
+        <div class="meta">고2 · 현대사회와 윤리 + 정보·통합과학</div>
+        <p>학생이 주행 데이터로 AI 모델을 학습시키고, 사고가 났을 때 책임을 누가 져야 하는지 ‘학생 AI 윤리위원회’에서 따져 보는 수업입니다.</p>
+        <a class="btn" href="https://aiedu.iline.or.kr/gallery/kCgwJWtDFYOHi2Nmmd6h" target="_blank" rel="noopener">영상 보기 →</a>
+      </article>
+      <article class="team">
+        <a class="video" href="https://aiedu.iline.or.kr/gallery/oOaYPe6Pm1muCBsUP4wD" target="_blank" rel="noopener"><img src="img/12_video_gwagyoguk.jpg" alt="과교국 수업 시연 영상: 자성체의 종류와 특성" loading="lazy"></a>
+        <span class="team-name">과교국</span>
+        <h3>자성체의 종류와 특성</h3>
+        <div class="meta">고2 · 융합과학탐구 + 물리학·생명과학</div>
+        <p>팀이 직접 만든 시뮬레이션에서 외부 자기장을 바꿔 가며 강자성체, 상자성체, 반자성체가 어떻게 다른지 관찰하는 수업입니다.</p>
+        <a class="btn" href="https://aiedu.iline.or.kr/gallery/oOaYPe6Pm1muCBsUP4wD" target="_blank" rel="noopener">영상 보기 →</a>
+      </article>
+    </div>
+    <p class="panel"><strong>수업지도안 35편도 모두 볼 수 있습니다.</strong> 연구반 10편, 전국 해커톤 20편, 데이터 디깅 캠프 5편을 <a href="https://aiedu.iline.or.kr/gallery" target="_blank" rel="noopener">오픈라이브러리 갤러리</a>에 공개했습니다. 해커톤 본선 20팀의 수업은 <a href="https://aiedu.iline.or.kr/gallery/Do9nHWsPFDb7GLpzgICD" target="_blank" rel="noopener">『AI-EDU Next Class』 사례집</a>에도 정리했습니다.</p>
+  </div>
+</section>
+
+<section class="sec" id="s5">
+  <div class="sec-head">
+    <span class="sec-num" aria-hidden="true">05</span>
+    <div class="sec-title">
+      <h2>AI 오픈랩 개방</h2>
+      <p>학생들이 팀으로 수업을 설계하고 시연하는 공간입니다</p>
+    </div>
+  </div>
+  <div class="body">
+    <p class="lead">제1호에서 준비 중이라고 알렸던 오픈랩이 <strong>12월 4일 문을 열었습니다</strong>. 사범대학 실습실 두 곳을 새로 꾸몄으며, 사범대학 학생이면 누구나 쓸 수 있습니다. 교육봉사 수업 준비에도 활용합니다.</p>
+    <div class="photo-row">
+      <figure><img src="img/12_openlab_team.jpg" alt="전자칠판과 팀 테이블이 놓인 오픈랩" loading="lazy"><figcaption>팀 테이블과 전자칠판</figcaption></figure>
+      <figure><img src="img/12_openlab_board.jpg" alt="한쪽 벽이 화이트보드인 오픈랩" loading="lazy"><figcaption>벽면 화이트보드</figcaption></figure>
+    </div>
+    <ul class="types">
+      <li><b>협업</b> 팀별 테이블, 파티션, 화이트보드</li>
+      <li><b>수업 시연</b> 75인치 전자칠판, 이동형 스탠드</li>
+      <li><b>교구 실습</b> 핑퐁로봇, 센서킷, 레고 스파이크, 로봇팔</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec" id="s6">
+  <div class="sec-head">
+    <span class="sec-num" aria-hidden="true">06</span>
+    <div class="sec-title">
+      <h2>지난 소식과 일정</h2>
+      <p>11월 말부터 새 학기까지, 날짜 순으로 정리했습니다</p>
+    </div>
+  </div>
+  <div class="body">
+    <span class="sub-h">지난 소식</span>
+    <ol class="tl">
+      <li class="past">
+        <div class="d">11. 26.(목) · 28.(토)</div>
+        <h3>AI-EDU 교육봉사 발대식과 첫 활동 <span class="tag done">종료</span></h3>
+        <p>발대식에 50명이 모였습니다. 이틀 뒤 컴퓨터교육과 전시회 체험부스에서는 초·중·고 학생 59명에게 SW·AI 체험을 지도했고, 체험 학생 만족도는 4.71점이었습니다.</p>
+      </li>
+      <li class="past">
+        <div class="d">11. 27.(금)</div>
+        <h3>AI Insight 특강 3회 <span class="tag done">종료</span></h3>
+        <p>「학생이 몰입하는 학습은 어떻게 만들어질까?」 캐치잇플레이 최원규 대표. 보상과 도전, 피드백이 학습 참여로 이어진 사례와 그렇지 않은 사례를 들었습니다. 이로써 올해 학생 대상 특강 3회를 모두 마쳤습니다.</p>
+        <figure class="tl-photo"><img src="img/12_insight3.jpg" alt="AI Insight 특강 3회 강연 모습" loading="lazy"></figure>
+      </li>
+      <li class="past">
+        <div class="d">12. 22.(화)</div>
+        <h3>KSC 2026 워크숍에서 사업 성과 공유 <span class="tag done">종료</span></h3>
+        <p>경주에서 열린 「정보과학과 미래교육 워크숍」에서 경북대, 신라대와 함께 교원양성기관 교육과정 개발 지원 사업의 성과를 나눴습니다.</p>
+      </li>
+    </ol>
+
+    <span class="sub-h" style="margin-top:14px">다가오는 일정</span>
+    <ol class="tl">
+      <li class="hot">
+        <div class="d">1. 8.(금) 13:00~17:00</div>
+        <h3>교원 특강 1차 「Agentic AI를 활용한 교육 적용」 <span class="tag dark">교원</span></h3>
+        <p>신청은 1월 6일(수)까지입니다.</p>
+      </li>
+      <li>
+        <div class="d">1월 중</div>
+        <h3>윤리교육과 AI 교수설계 워크숍 <span class="tag">학생</span></h3>
+        <p>도내 중등교사를 초청해 생성형 AI를 활용한 도덕·윤리 수업 사례를 들을 예정입니다.</p>
+      </li>
+      <li>
+        <div class="d">추후 안내</div>
+        <h3>교원 특강 2·3차 <span class="tag dark">교원</span></h3>
+        <p>일정과 연사는 확정되는 대로 안내드리겠습니다.</p>
+      </li>
+      <li>
+        <div class="d">겨울방학 중</div>
+        <h3>교수 대상 AI 교수설계 워크숍 <span class="tag dark">교원</span></h3>
+        <p>수업 설계와 평가를 주제로 준비하고 있습니다. <a href="#s1">주제·연사 추천하기</a></p>
+      </li>
+      <li>
+        <div class="d">2월 초</div>
+        <h3>성과공유회 <span class="tag">누구나</span></h3>
+        <p>제1호에서 안내한 1월 27일 또는 28일에서 <strong>2월 초로 변경</strong>되었습니다. 자세한 일정은 추후 안내드리겠습니다.</p>
+      </li>
+      <li>
+        <div class="d">2027학년도 1학기</div>
+        <h3>AI 교과목 2개 새로 개설 <span class="tag">학생</span></h3>
+        <p>컴퓨터교육과에서 「생성형 AI와 AI 활용 교육」과 「인공지능 이해 및 미래교육」을 개설할 예정입니다.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+</div>
+
+<section class="access" aria-labelledby="access-h">
+  <div class="access-top">
+    <span class="kicker">참여 방법</span>
+    <h2 id="access-h">자료는 오픈라이브러리에서, 의견은 메일로</h2>
+    <p>프로그램 공지와 수업지도안, 영상은 오픈라이브러리에 있습니다. 문의와 의견은 메일로 보내 주세요.</p>
+    <p style="margin-top:10px"><a href="https://aiedu.iline.or.kr/gallery/Us22gKgu7YHOhW5BEsyB" target="_blank" rel="noopener"><strong>지난 호 보기: AI-EDU 소식 제1호(2026년 11월호) →</strong></a></p>
+  </div>
+  <div class="channels">
+    <div class="channel">
+      <span class="tag" style="align-self:flex-start">온라인</span>
+      <h3>오픈라이브러리</h3>
+      <p>수업지도안 35편과 수업 영상을 보고, 프로그램 신청과 사범대학 시설 예약을 할 수 있습니다.</p>
+      <a class="cta" href="https://aiedu.iline.or.kr" target="_blank" rel="noopener">aiedu.iline.or.kr 바로가기 →</a>
+    </div>
+    <div class="channel">
+      <span class="tag" style="align-self:flex-start">의견·문의</span>
+      <h3>교원양성지원사업단</h3>
+      <p>궁금한 점이나 사업단에 바라는 점을 보내 주세요. <span class="nw">전화 064-754-1876</span></p>
+      <a class="cta line" href="mailto:ai_edu@jejunu.ac.kr">ai_edu@jejunu.ac.kr</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span>제주대학교 사범대학 · 교원양성지원사업단</span>
+  <span>AI-EDU 소식 2026년 12월호</span>
+</footer>
+
+</div>
+<script>
+/* 링크 동작: 목차(#) 이동은 현재 페이지에서, 외부 링크(신청하기 등)는 새 창에서 */
+(function () {
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a || e.defaultPrevented || e.button !== 0) return;
+    var href = a.getAttribute('href') || '';
+    if (href.charAt(0) === '#') {
+      e.preventDefault();
+      var id = decodeURIComponent(href.slice(1));
+      var el = id ? document.getElementById(id) : document.body;
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (el.tabIndex < 0 && !/^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(el.tagName)) el.setAttribute('tabindex', '-1');
+        try { el.focus({ preventScroll: true }); } catch (_) {}
+      }
+      return;
+    }
+    if (/^https?:\/\//i.test(href)) {
+      e.preventDefault();
+      var w = window.open(href, '_blank');
+      if (w) { try { w.opener = null; } catch (_) {} }
+      else { window.location.href = href; }
+    }
+  }, true);
+})();
+</script>
+</body>
+</html>
